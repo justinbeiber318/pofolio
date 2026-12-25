@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STEM Lab bản thử</title>
+<meta name="claude:search" content="Bản thử portfolio 3D góc nhìn thứ nhất kiểu game: mở cửa phòng STEM, đến bàn robotics, làm robot nổ tung thành các mảnh có bảng kỹ năng, rồi tới màn hình lớn xem dự án web dạng slide. Có NPC dẫn đường với khung thoại như game nhập vai và ba nhân vật để chọn.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#10292e;--paper:#fff8e8;--sun:#ffc94d;--coral:#ff7b54;--teal:#2a9d8f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#10292e;color:#fff;font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}
+#app{position:relative;height:100%;min-height:480px;overflow:hidden}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+#quest{position:absolute;left:20px;top:18px;margin:0;padding:0;list-style:none;font-size:14px;text-shadow:0 1px 4px #000a}
+#quest b{display:block;font:700 20px/1.2 "Baloo 2",sans-serif}
+#quest i{display:inline-block;width:26px;height:6px;margin:6px 4px 0 0;background:#fff6;transform:skewX(-20deg)}
+#quest i.d{background:var(--sun)}
+#opts{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#opts button{min-height:40px;padding:6px 14px;border:0;border-radius:20px;background:#10292ecc;color:#fff;font-size:14px}
+#opts button:hover{background:#10292e}
+#talk{position:absolute;left:0;right:0;bottom:0;padding:80px 20px 26px;text-align:center;background:linear-gradient(transparent,#08191dd9 45%);pointer-events:none}
+#talk h2{margin:0;font:700 26px/1.2 "Baloo 2",sans-serif;color:var(--sun)}
+#talk h2::after{content:"";display:block;width:180px;height:2px;margin:4px auto 8px;background:linear-gradient(90deg,transparent,var(--sun),transparent)}
+#talk p{pointer-events:auto;cursor:pointer;margin:0 auto;max-width:760px;min-height:3em;font-size:clamp(16px,1.6vw,20px);text-shadow:0 1px 3px #000}
+#face{display:none}
+.rpg #talk{left:50%;right:auto;transform:translateX(-50%);bottom:20px;width:min(940px,calc(100% - 32px));padding:26px 28px 18px 214px;text-align:left;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:18px}
+.rpg #talk h2{position:absolute;left:206px;top:-24px;padding:4px 20px;background:var(--coral);color:#2b0d03;border:4px solid var(--ink);border-radius:12px;font-size:20px}
+.rpg #talk h2::after{display:none}
+.rpg #talk p{margin:0;text-shadow:none}
+.rpg #face{display:block;position:absolute;left:6px;bottom:0;width:196px;height:196px;object-fit:cover;object-position:top}
+#pick{pointer-events:none;position:absolute;right:20px;bottom:26px;z-index:4;display:grid;gap:8px;width:230px}
+.rpg #pick{left:0;right:0;bottom:190px;width:auto;display:flex;justify-content:center;flex-wrap:wrap}
+#pick button{pointer-events:auto;min-height:48px;padding:8px 18px;text-align:left;border:2px solid #fff8;border-radius:26px;background:#10292ee6;color:#fff;font-weight:600}
+#pick button:first-child{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+#pick button:hover{border-color:#fff}
+.card{position:absolute;z-index:2;width:196px;padding:9px 13px;text-align:left;color:var(--ink);background:var(--paper);border:0;border-top:5px solid var(--coral);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;font-size:14px;line-height:1.35;border-radius:0 0 10px 10px}
+.card.on{opacity:1;visibility:visible}
+.card b{display:block;font:700 18px/1.2 "Baloo 2",sans-serif}
+.card em{display:none;font-style:normal;margin-top:6px;padding-top:6px;border-top:1px solid #10292e33}
+.card[aria-expanded=true]{z-index:3;border-top-color:var(--teal)}.card[aria-expanded=true] em{display:block}
+.web .card{border-top-color:var(--teal)}
+#title{position:absolute;left:0;right:0;bottom:9%;text-align:center}
+#title p{margin:0 0 14px;text-shadow:0 1px 5px #000}
+#title button{min-height:54px;padding:8px 42px;border:0;border-radius:28px;background:var(--sun);color:var(--ink);font:700 22px "Baloo 2",sans-serif}
+.who{position:absolute;transform:translateX(-50%);width:min(230px,31%);padding:10px 12px;border:3px solid transparent;border-radius:14px;background:#10292ee6;color:#fff;text-align:center;font-size:14px;line-height:1.4}
+.who b{display:block;font:700 22px/1.2 "Baloo 2",sans-serif;color:var(--sun)}
+.who[aria-pressed=true]{border-color:var(--sun)}
+@media(max-width:1220px){#pick{left:10px;right:10px;bottom:170px;width:auto;display:flex;justify-content:center;flex-wrap:wrap}.rpg #pick{bottom:165px}}
+@media(max-width:700px){
+#quest{left:14px;top:62px}#opts{left:10px;right:10px;top:10px}
+.card{width:140px;font-size:13px;padding:6px 9px}.card b{font-size:15px}
+#pick button{pointer-events:auto;font-size:14px;padding:6px 14px}
+.rpg #talk{padding:24px 14px 14px 104px}.rpg #talk h2{left:96px}.rpg #face{width:96px;height:96px}.who{font-size:13px;padding:8px 4px}.who b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app">
+<canvas id="c" role="img" aria-label="Phòng STEM Lab low-poly"></canvas>
+<div id="cards"></div><div id="cast" hidden></div>
+<div id="quest" hidden></div>
+<div id="opts"><button id="npc">Chọn nhân vật</button><button id="box">Đổi khung chat</button></div>
+<div id="title"><p>Bản thử. Nội dung kỹ năng là mẫu.</p><button id="go">Mở cửa</button></div>
+<div id="pick"></div>
+<div id="talk" hidden><img id="face" alt=""><h2 id="nm"></h2><p id="tx" aria-live="polite"></p></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="props.js"></script>
+<script src="npc.js"></script>
+<script src="lab.js"></script>
+</body></html>

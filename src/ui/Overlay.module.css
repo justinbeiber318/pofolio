@@ -1,0 +1,424 @@
+/* Lớp phủ trên cảnh 3D. Vùng chứa không nhận click, chỉ nút con nhận. */
+
+.start {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 96px 20px calc(36px + env(safe-area-inset-bottom));
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(transparent, rgb(8 25 29 / 0.85) 55%);
+  pointer-events: none;
+}
+
+.startTitle {
+  font-size: clamp(40px, 8vw, 64px);
+  color: var(--sun);
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.startHint {
+  margin: 6px auto 18px;
+  max-width: 34ch;
+  font-size: 16px;
+  text-shadow: 0 1px 3px #000;
+}
+
+.primary,
+.secondary,
+.chip {
+  pointer-events: auto;
+  border: 0;
+  font-weight: 600;
+}
+
+.primary {
+  min-height: 52px;
+  padding: 8px 36px;
+  border-radius: 26px;
+  background: var(--sun);
+  color: var(--ink);
+  font: 700 22px/1 var(--font-display);
+}
+
+.primary:hover {
+  background: var(--cream);
+}
+
+.secondary {
+  min-height: 48px;
+  padding: 8px 24px;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--cream);
+  border: 2px solid rgb(255 241 214 / 0.6);
+}
+
+.secondary:hover {
+  border-color: var(--cream);
+}
+
+.hudButtons {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 22px;
+  background: rgb(16 41 46 / 0.75);
+  color: #fff;
+  font-size: 14px;
+}
+
+.chip:hover {
+  background: rgb(16 41 46 / 0.95);
+}
+
+.crosshair {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+}
+
+.lookHint {
+  position: fixed;
+  left: 50%;
+  top: calc(14px + env(safe-area-inset-top));
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 18px;
+  background: rgb(16 41 46 / 0.75);
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(8 25 29 / 0.6);
+}
+
+.dialog {
+  width: min(420px, 100%);
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+}
+
+.dialogTitle {
+  font-size: 30px;
+  color: var(--sun);
+  margin-bottom: 16px;
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+}
+
+.helpList {
+  margin: 0 0 20px;
+}
+
+/* Ghi nguồn tài nguyên bên ngoài, chữ nhỏ dưới bảng phím */
+.credits {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.credits p {
+  margin: 0;
+}
+
+.credits a {
+  color: inherit;
+}
+
+.helpRow {
+  display: grid;
+  grid-template-columns: minmax(110px, auto) 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgb(255 241 214 / 0.15);
+}
+
+.helpRow dt {
+  font-weight: 600;
+  color: var(--sun);
+}
+
+.helpRow dd {
+  margin: 0;
+}
+
+.stats {
+  position: fixed;
+  left: calc(8px + env(safe-area-inset-left));
+  top: calc(8px + env(safe-area-inset-top));
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.6);
+  color: #7ff0a0;
+  font: 12px/1.4 ui-monospace, monospace;
+  pointer-events: none;
+}
+
+/* Gợi ý tương tác (chuột): dưới tâm ngắm, không đè khung chat */
+.prompt {
+  position: fixed;
+  left: 50%;
+  top: 58%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 2px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: rgb(16 41 46 / 0.82);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.prompt strong {
+  font: 700 18px/1.2 var(--font-display);
+  color: var(--sun);
+}
+
+.prompt kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 700 13px/20px var(--font-body);
+}
+
+/* Nút Xem (cảm ứng): góc phải dưới, nằm trên vùng vuốt */
+.touchAct {
+  position: fixed;
+  right: calc(24px + env(safe-area-inset-right));
+  bottom: calc(40px + env(safe-area-inset-bottom));
+  width: 92px;
+  height: 92px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--ink);
+  font: 700 20px/1 var(--font-display);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.3);
+  pointer-events: auto;
+}
+
+.touchActName {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgb(16 41 46 / 0.85);
+  color: #fff;
+  font: 600 13px/1.4 var(--font-body);
+  white-space: nowrap;
+}
+
+.viewTitle {
+  position: fixed;
+  left: calc(16px + env(safe-area-inset-left));
+  top: calc(14px + env(safe-area-inset-top));
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 14px;
+  background: rgb(16 41 46 / 0.75);
+  color: var(--sun);
+  font-size: 22px;
+  pointer-events: none;
+}
+
+/* Nút rã robot: giữa phía trên khung chat */
+.burstBar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(150px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
+}
+
+.primarySmall {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 6px 22px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--sun);
+  color: var(--ink);
+  font: 700 18px/1 var(--font-display);
+}
+
+.primarySmall:hover {
+  background: var(--cream);
+}
+
+/* Số thứ tự slide giữa hai nút chuyển */
+.counter {
+  pointer-events: none;
+  align-self: center;
+  margin: 0;
+  padding: 0 4px;
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 1px 3px #000;
+}
+
+/* Bảng kỹ năng khi rã: nút thật, mở ra xem chi tiết */
+.skillCards {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.skillLines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
+}
+
+.skillLines line {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.skillLines circle {
+  fill: #fff;
+}
+
+.skillCard {
+  position: absolute;
+  pointer-events: auto;
+  border-top: 5px solid var(--coral);
+  border-radius: 0 0 10px 10px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.3);
+  text-align: left;
+}
+
+.skillCard[data-open='true'] {
+  z-index: 2;
+  border-top-color: var(--teal);
+}
+
+.skillCard button {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  padding: 7px 12px 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.skillPiece {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--deep);
+}
+
+.skillName {
+  font: 700 17px/1.2 var(--font-display);
+}
+
+.skillDraft {
+  padding: 0 7px;
+  border-radius: 9px;
+  background: var(--coral);
+  color: #2b0d03;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.skillDetail {
+  padding: 0 12px 10px;
+  border-top: 1px solid rgb(24 48 58 / 0.15);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.skillDetail p {
+  margin: 8px 0 0;
+}
+
+.skillDetail ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .skillName {
+    font-size: 14px;
+  }
+
+  .skillDetail {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  .viewTitle {
+    top: calc(66px + env(safe-area-inset-top));
+    font-size: 18px;
+  }
+
+  .lookHint {
+    white-space: normal;
+    width: calc(100% - 32px);
+    text-align: center;
+  }
+}

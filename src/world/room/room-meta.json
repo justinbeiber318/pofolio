@@ -1,0 +1,12 @@
+{
+  "quick": false,
+  "room": {
+    "lightMapScale": 0.36854,
+    "lightMapSize": 2048
+  },
+  "campus": {
+    "lightMapScale": 0.62777,
+    "lightMapSize": 2048
+  },
+  "layoutHash": "5dce0f23f80a415b160f4331f286be35e343f191"
+}

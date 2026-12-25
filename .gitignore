@@ -1,0 +1,13 @@
+node_modules
+dist
+shots
+test-results
+playwright-report
+*.local
+.env
+.env.*
+blender/build/
+__pycache__/
+*.blend1
+# Ảnh sản phẩm của hãng, không đưa lên repo công khai
+reference/robot-photos/**/*.png

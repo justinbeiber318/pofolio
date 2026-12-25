@@ -1,0 +1,92 @@
+/* Đang có câu thoại: lớp trong suốt phủ cả màn hình, nhấn đâu cũng sang câu kế, chặn mọi nút khác. */
+.catcher {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Khung chat kiểu điện ảnh: tên và chữ giữa đáy màn hình, nền tối dần. */
+.wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 72px 20px calc(26px + env(safe-area-inset-bottom));
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(transparent, rgb(8 25 29 / 0.85) 45%);
+}
+
+.box {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.name {
+  margin: 0;
+  font: 700 26px/1.2 var(--font-display);
+  color: var(--sun);
+}
+
+.name::after {
+  content: '';
+  display: block;
+  width: 180px;
+  height: 2px;
+  margin: 4px auto 8px;
+  background: linear-gradient(90deg, transparent, var(--sun), transparent);
+}
+
+.draft {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--coral);
+  color: #2b0d03;
+  font: 600 12px/1.6 var(--font-body);
+  vertical-align: middle;
+}
+
+.text {
+  margin: 0;
+  min-height: 3em;
+  font-size: clamp(16px, 1.6vw, 20px);
+  text-shadow: 0 1px 3px #000;
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: rgb(255 255 255 / 0.75);
+  visibility: hidden;
+}
+
+.hint[data-shown='true'] {
+  visibility: visible;
+  animation: hint-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint[data-shown='true'] {
+    animation: none;
+  }
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

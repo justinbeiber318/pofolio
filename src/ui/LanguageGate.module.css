@@ -1,0 +1,58 @@
+.gate {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: var(--deep);
+  color: var(--cream);
+}
+
+.panel {
+  width: min(460px, 100%);
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(44px, 9vw, 72px);
+  color: var(--sun);
+  letter-spacing: 0.02em;
+}
+
+.prompts {
+  margin: 12px 0 32px;
+}
+
+.prompt {
+  margin: 0;
+  font-size: 18px;
+}
+
+.prompt + .prompt {
+  opacity: 0.8;
+  font-size: 16px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.choice {
+  min-height: 56px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--sun);
+  color: var(--ink);
+  font: 700 22px/1 var(--font-display);
+}
+
+.choice:hover {
+  background: var(--cream);
+}
+
+.choice:focus-visible {
+  outline-color: var(--cream);
+}
